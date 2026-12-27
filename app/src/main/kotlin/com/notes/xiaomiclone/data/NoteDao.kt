@@ -27,6 +27,9 @@ interface NoteDao {
     @Query("DELETE FROM notes WHERE id = :id")
     suspend fun deleteById(id: String)
 
+    @Query("SELECT * FROM notes WHERE isDeleted = 0")
+    suspend fun getAllActiveOnce(): List<Note>
+
     @Query("SELECT * FROM notes WHERE isDeleted = 1")
     suspend fun getTrashOnce(): List<Note>
 

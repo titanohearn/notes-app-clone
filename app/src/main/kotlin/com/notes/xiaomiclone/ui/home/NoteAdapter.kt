@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
@@ -23,6 +24,8 @@ class NoteAdapter(
     private val onClick: (Note) -> Unit,
     private val onMenuClick: (Note, View) -> Unit,
 ) : RecyclerView.Adapter<NoteAdapter.NoteViewHolder>() {
+
+    var touchHelper: ItemTouchHelper? = null
 
     private val items = mutableListOf<Note>()
     private val gson = Gson()
@@ -108,6 +111,7 @@ class NoteAdapter(
 
             b.tvDate.text = formatDate(note.updatedAt)
             b.root.setOnClickListener { onClick(note) }
+            b.root.setOnLongClickListener { touchHelper?.startDrag(this@NoteViewHolder); true }
             b.btnMenu.setOnClickListener { onMenuClick(note, it) }
         }
 

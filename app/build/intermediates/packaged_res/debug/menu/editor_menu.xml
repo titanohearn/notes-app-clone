@@ -3,15 +3,11 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
         android:id="@+id/action_pin"
-        android:icon="@android:drawable/btn_star"
+        android:icon="@drawable/ic_pin"
         android:title="@string/pin_note"
         app:showAsAction="ifRoom" />
     <item
         android:id="@+id/action_move_folder"
         android:title="@string/move_to_folder"
-        app:showAsAction="never" />
-    <item
-        android:id="@+id/action_save_file"
-        android:title="@string/save_to_file"
         app:showAsAction="never" />
 </menu>

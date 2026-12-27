@@ -41,6 +41,7 @@ class EditorFragment : Fragment() {
     private var isPinned = false
     private var currentFolderId: String? = null
     private var autoSaveJob: Job? = null
+    private lateinit var bodyWatcher: TextWatcher
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentEditorBinding.inflate(inflater, container, false)
@@ -122,18 +123,30 @@ class EditorFragment : Fragment() {
         binding.recyclerChecklist.adapter = checklistAdapter
         binding.recyclerChecklist.itemAnimator = null
 
-        listOf(binding.etTitle, binding.etBody).forEach { et ->
-            et.addTextChangedListener(object : TextWatcher {
-                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
-                override fun afterTextChanged(s: Editable?) { scheduleAutoSave() }
-            })
+        binding.etTitle.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: Editable?) { scheduleAutoSave() }
+        })
+        var prevBodyText = ""
+        bodyWatcher = object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
+                prevBodyText = s?.toString() ?: ""
+            }
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: Editable?) {
+                handleSmartList(s, prevBodyText)
+                scheduleAutoSave()
+            }
         }
+        binding.etBody.addTextChangedListener(bodyWatcher)
     }
 
     private fun setupToolbarActions() {
         binding.btnToggleType.setOnClickListener { toggleType() }
         binding.btnColor.setOnClickListener { showColorPicker() }
+        binding.btnBullet.setOnClickListener { toggleBulletList() }
+        binding.btnNumbered.setOnClickListener { toggleNumberedList() }
         binding.btnDelete.setOnClickListener {
             MaterialAlertDialogBuilder(requireContext())
                 .setTitle("Delete note?")
@@ -166,6 +179,106 @@ class EditorFragment : Fragment() {
             binding.etBody.setText(text)
         }
         scheduleAutoSave()
+    }
+
+    private fun toggleBulletList() {
+        if (currentType != Note.TYPE_TEXT) return
+        val text = binding.etBody.text.toString()
+        val ss = binding.etBody.selectionStart.coerceAtLeast(0)
+        val se = binding.etBody.selectionEnd.coerceAtLeast(ss)
+        val from = text.lastIndexOf('\n', ss - 1) + 1
+        val to = if (se == text.length) se else text.indexOf('\n', se).let { if (it < 0) text.length else it }
+        val scope = text.substring(from, to)
+        val lines = scope.split("\n")
+        val hasBullets = lines.any { it.startsWith("- ") }
+        val newScope = if (hasBullets) {
+            lines.joinToString("\n") { if (it.startsWith("- ")) it.drop(2) else it }
+        } else {
+            lines.joinToString("\n") { if (it.isNotBlank()) "- $it" else it }
+        }
+        val newText = text.substring(0, from) + newScope + text.substring(to)
+        binding.etBody.removeTextChangedListener(bodyWatcher)
+        binding.etBody.setText(newText)
+        binding.etBody.setSelection(from + newScope.length)
+        binding.etBody.addTextChangedListener(bodyWatcher)
+        scheduleAutoSave()
+    }
+
+    private fun toggleNumberedList() {
+        if (currentType != Note.TYPE_TEXT) return
+        val text = binding.etBody.text.toString()
+        val ss = binding.etBody.selectionStart.coerceAtLeast(0)
+        val se = binding.etBody.selectionEnd.coerceAtLeast(ss)
+        val from = text.lastIndexOf('\n', ss - 1) + 1
+        val to = if (se == text.length) se else text.indexOf('\n', se).let { if (it < 0) text.length else it }
+        val scope = text.substring(from, to)
+        val lines = scope.split("\n")
+        val numRe = Regex("^\\d+\\.\\s+")
+        val hasNumbers = lines.any { numRe.containsMatchIn(it) }
+        var n = 1
+        val newScope = if (hasNumbers) {
+            lines.joinToString("\n") { numRe.replace(it, "") }
+        } else {
+            lines.joinToString("\n") { if (it.isNotBlank()) "${n++}. $it" else it }
+        }
+        val newText = text.substring(0, from) + newScope + text.substring(to)
+        binding.etBody.removeTextChangedListener(bodyWatcher)
+        binding.etBody.setText(newText)
+        binding.etBody.setSelection(from + newScope.length)
+        binding.etBody.addTextChangedListener(bodyWatcher)
+        scheduleAutoSave()
+    }
+
+    private fun handleSmartList(s: Editable?, prevText: String) {
+        if (currentType != Note.TYPE_TEXT || s == null) return
+        val newText = s.toString()
+        val cursor = binding.etBody.selectionEnd
+        if (newText.length != prevText.length + 1 || cursor < 1 || s[cursor - 1] != '\n') return
+
+        val prevLineEnd = cursor - 1
+        val prevLineStart = newText.lastIndexOf('\n', prevLineEnd - 1) + 1
+        val prevLine = newText.substring(prevLineStart, prevLineEnd)
+
+        val numRe = Regex("^(\\d+)\\.\\s+(.*)")
+        val numMatch = numRe.matchEntire(prevLine)
+
+        binding.etBody.removeTextChangedListener(bodyWatcher)
+        when {
+            prevLine == "- " -> {
+                // empty bullet: break out of list
+                binding.etBody.setText(newText.substring(0, prevLineStart) + newText.substring(cursor))
+                binding.etBody.setSelection(prevLineStart)
+            }
+            prevLine.startsWith("- ") -> {
+                // continue bullet
+                s.insert(cursor, "- ")
+                binding.etBody.setSelection(cursor + 2)
+            }
+            numMatch != null && numMatch.groupValues[2].isBlank() -> {
+                // empty numbered item: break out, renumber rest
+                val num = numMatch.groupValues[1].toInt()
+                val fixed = newText.substring(0, prevLineStart) + renumberFrom(newText.substring(cursor), num)
+                binding.etBody.setText(fixed)
+                binding.etBody.setSelection(prevLineStart)
+            }
+            numMatch != null -> {
+                // continue numbered list
+                val num = numMatch.groupValues[1].toInt()
+                val prefix = "${num + 1}. "
+                val fixed = newText.substring(0, cursor) + prefix + renumberFrom(newText.substring(cursor), num + 2)
+                binding.etBody.setText(fixed)
+                binding.etBody.setSelection(cursor + prefix.length)
+            }
+        }
+        binding.etBody.addTextChangedListener(bodyWatcher)
+    }
+
+    private fun renumberFrom(text: String, startNum: Int): String {
+        val re = Regex("^\\d+\\.\\s+")
+        var n = startNum
+        return text.split("\n").joinToString("\n") { line ->
+            if (re.containsMatchIn(line)) "${n++}. ${re.replace(line, "")}" else line
+        }
     }
 
     private fun showText() {
@@ -230,11 +343,11 @@ class EditorFragment : Fragment() {
             Snackbar.make(binding.root, "No folders. Create one in Folders tab.", Snackbar.LENGTH_SHORT).show()
             return
         }
-        val names = arrayOf("No folder") + folders.map { it.name }.toTypedArray()
+        val names = folders.map { it.name }.toTypedArray()
         MaterialAlertDialogBuilder(requireContext())
             .setTitle(R.string.move_to_folder)
             .setItems(names) { _, which ->
-                currentFolderId = if (which == 0) null else folders[which - 1].id
+                currentFolderId = folders[which].id
                 scheduleAutoSave()
             }
             .show()

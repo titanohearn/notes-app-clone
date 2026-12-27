@@ -109,6 +109,9 @@
     <string name="pinned">Pinned</string>
     <string name="restore">Restore</string>
     <string name="save_format">Save as…</string>
+    <string name="save_location">Save location</string>
+    <string name="save_location_none">Not set — tap to choose a folder</string>
+    <string name="save_location_set">Save location updated</string>
     <string name="save_md">Markdown (.md)</string>
     <string name="save_to_file">Save to file</string>
     <string name="save_txt">Plain text (.txt)</string>

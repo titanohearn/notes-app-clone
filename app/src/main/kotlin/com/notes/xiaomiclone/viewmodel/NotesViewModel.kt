@@ -95,6 +95,11 @@ class NotesViewModel(app: Application) : AndroidViewModel(app) {
         fileSyncManager.syncNote(updated)
     }
 
+    fun syncAllNotes() = viewModelScope.launch {
+        if (fileSyncManager.getFolderUri() == null) return@launch
+        noteDao.getAllActiveOnce().forEach { fileSyncManager.syncNote(it) }
+    }
+
     fun togglePin(note: Note) = viewModelScope.launch {
         noteDao.update(note.copy(isPinned = !note.isPinned, updatedAt = System.currentTimeMillis()))
     }

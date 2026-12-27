@@ -11,7 +11,8 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        app:navigationIcon="@android:drawable/ic_menu_revert"
+        app:navigationIcon="@drawable/ic_arrow_left"
+        app:navigationIconTint="?attr/colorOnSurface"
         app:title="@string/settings" />
 
     <ScrollView
@@ -79,7 +80,7 @@
                             android:layout_width="18dp"
                             android:layout_height="18dp"
                             android:layout_marginStart="4dp"
-                            android:src="@android:drawable/ic_media_next"
+                            android:src="@drawable/ic_chevron_right"
                             android:tint="?attr/colorOnSurfaceVariant" />
                     </LinearLayout>
 
@@ -114,7 +115,7 @@
                             android:layout_width="18dp"
                             android:layout_height="18dp"
                             android:layout_marginStart="4dp"
-                            android:src="@android:drawable/ic_media_next"
+                            android:src="@drawable/ic_chevron_right"
                             android:tint="?attr/colorOnSurfaceVariant" />
                     </LinearLayout>
 
@@ -169,7 +170,7 @@
                         android:layout_width="18dp"
                         android:layout_height="18dp"
                         android:layout_marginStart="4dp"
-                        android:src="@android:drawable/ic_media_next"
+                        android:src="@drawable/ic_chevron_right"
                         android:tint="?attr/colorOnSurfaceVariant" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -195,26 +196,45 @@
                 app:strokeWidth="0dp">
 
                 <LinearLayout
+                    android:id="@+id/row_save_location"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
                     android:paddingHorizontal="16dp"
-                    android:paddingVertical="14dp">
+                    android:paddingVertical="14dp"
+                    android:background="?attr/selectableItemBackground">
 
-                    <TextView
-                        android:layout_width="match_parent"
+                    <LinearLayout
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="Save location"
-                        android:textSize="16sp"
-                        android:textColor="?attr/colorOnSurface" />
+                        android:layout_weight="1"
+                        android:orientation="vertical">
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="@string/storage_desc"
-                        android:textSize="13sp"
-                        android:textColor="?attr/colorOnSurfaceVariant" />
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/save_location"
+                            android:textSize="16sp"
+                            android:textColor="?attr/colorOnSurface" />
+
+                        <TextView
+                            android:id="@+id/tv_save_location_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/save_location_none"
+                            android:textSize="13sp"
+                            android:textColor="?attr/colorOnSurfaceVariant" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_marginStart="4dp"
+                        android:src="@drawable/ic_chevron_right"
+                        android:tint="?attr/colorOnSurfaceVariant" />
+
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

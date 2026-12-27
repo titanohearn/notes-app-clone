@@ -29,13 +29,16 @@ public final class FragmentEditorBinding implements ViewBinding {
   public final Button btnAddItem;
 
   @NonNull
+  public final ImageButton btnBullet;
+
+  @NonNull
   public final ImageButton btnColor;
 
   @NonNull
   public final ImageButton btnDelete;
 
   @NonNull
-  public final ImageButton btnSaveFile;
+  public final ImageButton btnNumbered;
 
   @NonNull
   public final ImageButton btnToggleType;
@@ -65,17 +68,18 @@ public final class FragmentEditorBinding implements ViewBinding {
   public final TextView tvDateInfo;
 
   private FragmentEditorBinding(@NonNull LinearLayout rootView, @NonNull Button btnAddItem,
-      @NonNull ImageButton btnColor, @NonNull ImageButton btnDelete,
-      @NonNull ImageButton btnSaveFile, @NonNull ImageButton btnToggleType,
+      @NonNull ImageButton btnBullet, @NonNull ImageButton btnColor, @NonNull ImageButton btnDelete,
+      @NonNull ImageButton btnNumbered, @NonNull ImageButton btnToggleType,
       @NonNull LinearLayout editorRoot, @NonNull NestedScrollView editorScroll,
       @NonNull LinearLayout editorToolbar, @NonNull EditText etBody, @NonNull EditText etTitle,
       @NonNull RecyclerView recyclerChecklist, @NonNull MaterialToolbar toolbar,
       @NonNull TextView tvDateInfo) {
     this.rootView = rootView;
     this.btnAddItem = btnAddItem;
+    this.btnBullet = btnBullet;
     this.btnColor = btnColor;
     this.btnDelete = btnDelete;
-    this.btnSaveFile = btnSaveFile;
+    this.btnNumbered = btnNumbered;
     this.btnToggleType = btnToggleType;
     this.editorRoot = editorRoot;
     this.editorScroll = editorScroll;
@@ -120,6 +124,12 @@ public final class FragmentEditorBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.btn_bullet;
+      ImageButton btnBullet = ViewBindings.findChildViewById(rootView, id);
+      if (btnBullet == null) {
+        break missingId;
+      }
+
       id = R.id.btn_color;
       ImageButton btnColor = ViewBindings.findChildViewById(rootView, id);
       if (btnColor == null) {
@@ -132,9 +142,9 @@ public final class FragmentEditorBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.btn_save_file;
-      ImageButton btnSaveFile = ViewBindings.findChildViewById(rootView, id);
-      if (btnSaveFile == null) {
+      id = R.id.btn_numbered;
+      ImageButton btnNumbered = ViewBindings.findChildViewById(rootView, id);
+      if (btnNumbered == null) {
         break missingId;
       }
 
@@ -188,9 +198,9 @@ public final class FragmentEditorBinding implements ViewBinding {
         break missingId;
       }
 
-      return new FragmentEditorBinding((LinearLayout) rootView, btnAddItem, btnColor, btnDelete,
-          btnSaveFile, btnToggleType, editorRoot, editorScroll, editorToolbar, etBody, etTitle,
-          recyclerChecklist, toolbar, tvDateInfo);
+      return new FragmentEditorBinding((LinearLayout) rootView, btnAddItem, btnBullet, btnColor,
+          btnDelete, btnNumbered, btnToggleType, editorRoot, editorScroll, editorToolbar, etBody,
+          etTitle, recyclerChecklist, toolbar, tvDateInfo);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

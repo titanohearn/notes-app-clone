@@ -143,7 +143,27 @@
             android:contentDescription="@string/change_color"
             android:scaleType="centerInside" />
 
-        <Space android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="2" />
+        <ImageButton
+            android:id="@+id/btn_bullet"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_bullet_list"
+            android:tint="?attr/colorOnSurfaceVariant"
+            android:contentDescription="Bullet list"
+            android:scaleType="centerInside" />
+
+        <ImageButton
+            android:id="@+id/btn_numbered"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_numbered_list"
+            android:tint="?attr/colorOnSurfaceVariant"
+            android:contentDescription="Numbered list"
+            android:scaleType="centerInside" />
 
         <ImageButton
             android:id="@+id/btn_delete"

@@ -71,7 +71,7 @@ public final class FolderDao_Impl implements FolderDao {
   }
 
   @Override
-  public Object insert(final Folder folder, final Continuation<? super Unit> $completion) {
+  public Object insert(final Folder folder, final Continuation<? super Unit> arg1) {
     return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
       @Override
       @NonNull
@@ -85,11 +85,11 @@ public final class FolderDao_Impl implements FolderDao {
           __db.endTransaction();
         }
       }
-    }, $completion);
+    }, arg1);
   }
 
   @Override
-  public Object deleteById(final String id, final Continuation<? super Unit> $completion) {
+  public Object deleteById(final String id, final Continuation<? super Unit> arg1) {
     return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
       @Override
       @NonNull
@@ -114,7 +114,7 @@ public final class FolderDao_Impl implements FolderDao {
           __preparedStmtOfDeleteById.release(_stmt);
         }
       }
-    }, $completion);
+    }, arg1);
   }
 
   @Override

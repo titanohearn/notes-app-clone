@@ -72,7 +72,7 @@ class HomeFragment : Fragment() {
             ItemTouchHelper.UP or ItemTouchHelper.DOWN or
                     ItemTouchHelper.START or ItemTouchHelper.END, 0
         ) {
-            override fun isLongPressDragEnabled() = true
+            override fun isLongPressDragEnabled() = false
 
             override fun onMove(
                 rv: RecyclerView,
@@ -96,7 +96,14 @@ class HomeFragment : Fragment() {
                 viewModel.commitReorder(adapter.getCurrentList().map { it.id }, moved)
             }
         }
-        ItemTouchHelper(callback).attachToRecyclerView(binding.recyclerNotes)
+        val helper = ItemTouchHelper(callback)
+        helper.attachToRecyclerView(binding.recyclerNotes)
+        adapter.touchHelper = helper
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.syncAllNotes()
     }
 
     private fun setupToolbar(folderName: String? = null) {
@@ -190,11 +197,11 @@ class HomeFragment : Fragment() {
     private fun showFolderPicker(note: Note) {
         val folders = viewModel.folders.value ?: emptyList()
         if (folders.isEmpty()) { showSnackbar("No folders. Create one in Folders tab."); return }
-        val names = arrayOf("No folder") + folders.map { it.name }.toTypedArray()
+        val names = folders.map { it.name }.toTypedArray()
         MaterialAlertDialogBuilder(requireContext())
             .setTitle("Move to folder")
             .setItems(names) { _, which ->
-                viewModel.moveToFolder(note.id, if (which == 0) null else folders[which - 1].id)
+                viewModel.moveToFolder(note.id, folders[which].id)
                 showSnackbar("Note moved")
             }
             .show()

@@ -87,7 +87,8 @@
                 android:layout_width="28dp"
                 android:layout_height="28dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:src="@android:drawable/ic_menu_more"
+                android:src="@drawable/ic_more_vert"
+                android:tint="?attr/colorOnSurfaceVariant"
                 android:contentDescription="Note options"
                 android:scaleType="centerInside" />
 

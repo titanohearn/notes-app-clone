@@ -1,11 +1,43 @@
 [
     {
-        "merged": "com.notes.xiaomiclone.app-mergeDebugResources-52:/layout/bottom_sheet_colors.xml",
-        "source": "com.notes.xiaomiclone.app-main-55:/layout/bottom_sheet_colors.xml"
-    },
-    {
         "merged": "com.notes.xiaomiclone.app-mergeDebugResources-52:/layout/item_checklist_edit.xml",
         "source": "com.notes.xiaomiclone.app-main-55:/layout/item_checklist_edit.xml"
+    },
+    {
+        "merged": "/home/mike/.gradle/daemon/8.6/com.notes.xiaomiclone.app-mergeDebugResources-52:/layout/fragment_editor.xml",
+        "source": "/home/mike/.gradle/daemon/8.6/com.notes.xiaomiclone.app-main-55:/layout/fragment_editor.xml"
+    },
+    {
+        "merged": "/home/mike/.gradle/daemon/8.6/com.notes.xiaomiclone.app-mergeDebugResources-52:/layout/bottom_sheet_colors.xml",
+        "source": "/home/mike/.gradle/daemon/8.6/com.notes.xiaomiclone.app-main-55:/layout/bottom_sheet_colors.xml"
+    },
+    {
+        "merged": "/home/mike/.gradle/daemon/8.6/com.notes.xiaomiclone.app-mergeDebugResources-52:/layout/item_folder.xml",
+        "source": "/home/mike/.gradle/daemon/8.6/com.notes.xiaomiclone.app-main-55:/layout/item_folder.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-mergeDebugResources-52:/layout/item_note.xml",
+        "source": "com.notes.xiaomiclone.app-main-55:/layout/item_note.xml"
+    },
+    {
+        "merged": "/home/mike/.gradle/daemon/8.6/com.notes.xiaomiclone.app-mergeDebugResources-52:/layout/fragment_settings.xml",
+        "source": "/home/mike/.gradle/daemon/8.6/com.notes.xiaomiclone.app-main-55:/layout/fragment_settings.xml"
+    },
+    {
+        "merged": "/home/mike/.gradle/daemon/8.6/com.notes.xiaomiclone.app-mergeDebugResources-52:/layout/fragment_folders.xml",
+        "source": "/home/mike/.gradle/daemon/8.6/com.notes.xiaomiclone.app-main-55:/layout/fragment_folders.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-mergeDebugResources-52:/layout/fragment_trash.xml",
+        "source": "com.notes.xiaomiclone.app-main-55:/layout/fragment_trash.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-mergeDebugResources-52:/layout/fragment_folders.xml",
+        "source": "com.notes.xiaomiclone.app-main-55:/layout/fragment_folders.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-mergeDebugResources-52:/layout/item_folder.xml",
+        "source": "com.notes.xiaomiclone.app-main-55:/layout/item_folder.xml"
     },
     {
         "merged": "com.notes.xiaomiclone.app-mergeDebugResources-52:/layout/fragment_home.xml",
@@ -20,27 +52,27 @@
         "source": "com.notes.xiaomiclone.app-main-55:/layout/fragment_editor.xml"
     },
     {
-        "merged": "com.notes.xiaomiclone.app-mergeDebugResources-52:/layout/item_trash_note.xml",
-        "source": "com.notes.xiaomiclone.app-main-55:/layout/item_trash_note.xml"
+        "merged": "/home/mike/.gradle/daemon/8.6/com.notes.xiaomiclone.app-mergeDebugResources-52:/layout/item_note.xml",
+        "source": "/home/mike/.gradle/daemon/8.6/com.notes.xiaomiclone.app-main-55:/layout/item_note.xml"
     },
     {
-        "merged": "com.notes.xiaomiclone.app-mergeDebugResources-52:/layout/item_note.xml",
-        "source": "com.notes.xiaomiclone.app-main-55:/layout/item_note.xml"
+        "merged": "/home/mike/.gradle/daemon/8.6/com.notes.xiaomiclone.app-mergeDebugResources-52:/layout/fragment_trash.xml",
+        "source": "/home/mike/.gradle/daemon/8.6/com.notes.xiaomiclone.app-main-55:/layout/fragment_trash.xml"
     },
     {
-        "merged": "com.notes.xiaomiclone.app-mergeDebugResources-52:/layout/activity_main.xml",
-        "source": "com.notes.xiaomiclone.app-main-55:/layout/activity_main.xml"
+        "merged": "/home/mike/.gradle/daemon/8.6/com.notes.xiaomiclone.app-mergeDebugResources-52:/layout/item_trash_note.xml",
+        "source": "/home/mike/.gradle/daemon/8.6/com.notes.xiaomiclone.app-main-55:/layout/item_trash_note.xml"
     },
     {
-        "merged": "com.notes.xiaomiclone.app-mergeDebugResources-52:/layout/fragment_trash.xml",
-        "source": "com.notes.xiaomiclone.app-main-55:/layout/fragment_trash.xml"
+        "merged": "/home/mike/.gradle/daemon/8.6/com.notes.xiaomiclone.app-mergeDebugResources-52:/layout/fragment_home.xml",
+        "source": "/home/mike/.gradle/daemon/8.6/com.notes.xiaomiclone.app-main-55:/layout/fragment_home.xml"
     },
     {
-        "merged": "com.notes.xiaomiclone.app-mergeDebugResources-52:/layout/fragment_folders.xml",
-        "source": "com.notes.xiaomiclone.app-main-55:/layout/fragment_folders.xml"
+        "merged": "/home/mike/.gradle/daemon/8.6/com.notes.xiaomiclone.app-mergeDebugResources-52:/layout/activity_main.xml",
+        "source": "/home/mike/.gradle/daemon/8.6/com.notes.xiaomiclone.app-main-55:/layout/activity_main.xml"
     },
     {
-        "merged": "com.notes.xiaomiclone.app-mergeDebugResources-52:/layout/item_folder.xml",
-        "source": "com.notes.xiaomiclone.app-main-55:/layout/item_folder.xml"
+        "merged": "/home/mike/.gradle/daemon/8.6/com.notes.xiaomiclone.app-mergeDebugResources-52:/layout/item_checklist_edit.xml",
+        "source": "/home/mike/.gradle/daemon/8.6/com.notes.xiaomiclone.app-main-55:/layout/item_checklist_edit.xml"
     }
 ]

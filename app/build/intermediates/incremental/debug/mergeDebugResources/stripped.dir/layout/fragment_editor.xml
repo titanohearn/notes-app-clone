@@ -11,7 +11,8 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        app:navigationIcon="@android:drawable/ic_menu_revert"
+        app:navigationIcon="@drawable/ic_arrow_left"
+        app:navigationIconTint="?attr/colorOnSurface"
         app:navigationContentDescription="Back"
         app:menu="@menu/editor_menu" />
 
@@ -86,7 +87,8 @@
                 android:layout_height="wrap_content"
                 style="@style/Widget.Material3.Button.TextButton"
                 android:text="@string/add_item"
-                android:drawableStart="@android:drawable/ic_input_add"
+                android:drawableStart="@drawable/ic_plus"
+                android:drawableTint="@color/orange_primary"
                 android:drawablePadding="6dp"
                 android:visibility="gone" />
 
@@ -125,7 +127,8 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@android:drawable/checkbox_off_background"
+            android:src="@drawable/ic_tasks"
+            android:tint="?attr/colorOnSurfaceVariant"
             android:contentDescription="@string/toggle_checklist"
             android:scaleType="centerInside" />
 
@@ -135,20 +138,31 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@android:drawable/ic_menu_gallery"
+            android:src="@drawable/ic_palette"
+            android:tint="?attr/colorOnSurfaceVariant"
             android:contentDescription="@string/change_color"
             android:scaleType="centerInside" />
 
-        <Space android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="2" />
-
         <ImageButton
-            android:id="@+id/btn_save_file"
+            android:id="@+id/btn_bullet"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@android:drawable/ic_menu_save"
-            android:contentDescription="@string/save_to_file"
+            android:src="@drawable/ic_bullet_list"
+            android:tint="?attr/colorOnSurfaceVariant"
+            android:contentDescription="Bullet list"
+            android:scaleType="centerInside" />
+
+        <ImageButton
+            android:id="@+id/btn_numbered"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_numbered_list"
+            android:tint="?attr/colorOnSurfaceVariant"
+            android:contentDescription="Numbered list"
             android:scaleType="centerInside" />
 
         <ImageButton
@@ -157,10 +171,10 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@android:drawable/ic_menu_delete"
+            android:src="@drawable/ic_trash"
+            android:tint="@color/red_delete"
             android:contentDescription="@string/delete_note"
-            android:scaleType="centerInside"
-            android:tint="@color/red_delete" />
+            android:scaleType="centerInside" />
 
     </LinearLayout>
 

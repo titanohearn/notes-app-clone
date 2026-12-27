@@ -24,6 +24,9 @@ public final class FragmentSettingsBinding implements ViewBinding {
   public final LinearLayout rowLayout;
 
   @NonNull
+  public final LinearLayout rowSaveLocation;
+
+  @NonNull
   public final LinearLayout rowSort;
 
   @NonNull
@@ -36,21 +39,27 @@ public final class FragmentSettingsBinding implements ViewBinding {
   public final TextView tvLayoutValue;
 
   @NonNull
+  public final TextView tvSaveLocationValue;
+
+  @NonNull
   public final TextView tvSortValue;
 
   @NonNull
   public final TextView tvThemeValue;
 
   private FragmentSettingsBinding(@NonNull LinearLayout rootView, @NonNull LinearLayout rowLayout,
-      @NonNull LinearLayout rowSort, @NonNull LinearLayout rowTheme,
-      @NonNull MaterialToolbar toolbar, @NonNull TextView tvLayoutValue,
+      @NonNull LinearLayout rowSaveLocation, @NonNull LinearLayout rowSort,
+      @NonNull LinearLayout rowTheme, @NonNull MaterialToolbar toolbar,
+      @NonNull TextView tvLayoutValue, @NonNull TextView tvSaveLocationValue,
       @NonNull TextView tvSortValue, @NonNull TextView tvThemeValue) {
     this.rootView = rootView;
     this.rowLayout = rowLayout;
+    this.rowSaveLocation = rowSaveLocation;
     this.rowSort = rowSort;
     this.rowTheme = rowTheme;
     this.toolbar = toolbar;
     this.tvLayoutValue = tvLayoutValue;
+    this.tvSaveLocationValue = tvSaveLocationValue;
     this.tvSortValue = tvSortValue;
     this.tvThemeValue = tvThemeValue;
   }
@@ -88,6 +97,12 @@ public final class FragmentSettingsBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.row_save_location;
+      LinearLayout rowSaveLocation = ViewBindings.findChildViewById(rootView, id);
+      if (rowSaveLocation == null) {
+        break missingId;
+      }
+
       id = R.id.row_sort;
       LinearLayout rowSort = ViewBindings.findChildViewById(rootView, id);
       if (rowSort == null) {
@@ -112,6 +127,12 @@ public final class FragmentSettingsBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tv_save_location_value;
+      TextView tvSaveLocationValue = ViewBindings.findChildViewById(rootView, id);
+      if (tvSaveLocationValue == null) {
+        break missingId;
+      }
+
       id = R.id.tv_sort_value;
       TextView tvSortValue = ViewBindings.findChildViewById(rootView, id);
       if (tvSortValue == null) {
@@ -124,8 +145,9 @@ public final class FragmentSettingsBinding implements ViewBinding {
         break missingId;
       }
 
-      return new FragmentSettingsBinding((LinearLayout) rootView, rowLayout, rowSort, rowTheme,
-          toolbar, tvLayoutValue, tvSortValue, tvThemeValue);
+      return new FragmentSettingsBinding((LinearLayout) rootView, rowLayout, rowSaveLocation,
+          rowSort, rowTheme, toolbar, tvLayoutValue, tvSaveLocationValue, tvSortValue,
+          tvThemeValue);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

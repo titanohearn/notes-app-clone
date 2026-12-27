@@ -84,7 +84,7 @@ class FileSyncManager(private val context: Context) {
             val type = object : TypeToken<List<ChecklistItem>>() {}.type
             val items: List<ChecklistItem> = try { gson.fromJson(note.content, type) ?: emptyList() } catch (e: Exception) { emptyList() }
             (if (note.title.isNotBlank()) note.title + "\n\n" else "") +
-                items.joinToString("\n") { "[${if (it.isChecked) "x" else " "}] ${it.text}" }
+                items.joinToString("\n") { "- [${if (it.isChecked) "X" else " "}] ${it.text}" }
         } else {
             (if (note.title.isNotBlank()) note.title + "\n\n" else "") + note.content
         }
