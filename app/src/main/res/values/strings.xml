@@ -1,0 +1,108 @@
+<resources>
+    <string name="app_name">Notes</string>
+
+    <!-- Navigation -->
+    <string name="nav_notes">Notes</string>
+    <string name="nav_folders">Folders</string>
+    <string name="nav_trash">Recycle</string>
+
+    <!-- Home -->
+    <string name="pinned">Pinned</string>
+    <string name="all_notes">Notes</string>
+    <string name="search_notes">Search notes…</string>
+    <string name="new_note">New note</string>
+    <string name="empty_notes">No notes yet</string>
+    <string name="empty_notes_sub">Tap the + button to create your first note</string>
+    <string name="empty_search">No results found</string>
+    <string name="layout_grid">Grid view</string>
+    <string name="layout_list">List view</string>
+    <string name="settings">Settings</string>
+
+    <!-- Note types -->
+    <string name="note_type_text">Text note</string>
+    <string name="note_type_checklist">Checklist</string>
+
+    <!-- Editor -->
+    <string name="hint_title">Title</string>
+    <string name="hint_note">Start writing…</string>
+    <string name="hint_item">List item</string>
+    <string name="add_item">Add item</string>
+    <string name="pin_note">Pin note</string>
+    <string name="unpin_note">Unpin note</string>
+    <string name="change_color">Change color</string>
+    <string name="toggle_checklist">Toggle checklist</string>
+    <string name="save_to_file">Save to file</string>
+    <string name="delete_note">Delete note</string>
+    <string name="move_to_folder">Move to folder</string>
+    <string name="note_deleted">Note moved to Recycle Bin</string>
+    <string name="note_saved">Note saved</string>
+    <string name="note_color">Note color</string>
+    <string name="save_format">Save as…</string>
+    <string name="save_txt">Plain text (.txt)</string>
+    <string name="save_md">Markdown (.md)</string>
+    <string name="cancel">Cancel</string>
+    <string name="done">Done</string>
+    <string name="created">Created</string>
+    <string name="edited">Edited</string>
+
+    <!-- Colors -->
+    <string name="color_default">Default</string>
+    <string name="color_yellow">Yellow</string>
+    <string name="color_green">Green</string>
+    <string name="color_blue">Blue</string>
+    <string name="color_pink">Pink</string>
+    <string name="color_purple">Purple</string>
+    <string name="color_orange">Orange</string>
+
+    <!-- Folders -->
+    <string name="new_folder">New Folder</string>
+    <string name="folder_name_hint">Folder name</string>
+    <string name="create">Create</string>
+    <string name="empty_folder">This folder is empty</string>
+    <string name="empty_folder_sub">Move notes here from the note options menu</string>
+    <string name="empty_folders">No folders yet</string>
+    <string name="empty_folders_sub">Tap + to create a folder</string>
+    <string name="delete_folder">Delete folder</string>
+    <string name="delete_folder_confirm">Delete folder \"%s\"? Notes will be moved back to All Notes.</string>
+    <string name="folder_deleted">Folder deleted</string>
+    <string name="note_moved">Note moved</string>
+    <string name="no_folder">No folder</string>
+    <string name="notes_count">%d notes</string>
+    <string name="one_note">1 note</string>
+    <string name="folder_created">Folder created</string>
+
+    <!-- Trash -->
+    <string name="trash">Recycle Bin</string>
+    <string name="empty_trash">Recycle Bin is empty</string>
+    <string name="empty_trash_sub">Deleted notes appear here</string>
+    <string name="empty_bin">Empty Bin</string>
+    <string name="restore">Restore</string>
+    <string name="delete_permanently">Delete permanently</string>
+    <string name="note_restored">Note restored</string>
+    <string name="note_deleted_permanent">Note permanently deleted</string>
+    <string name="bin_emptied">Recycle Bin emptied</string>
+    <string name="confirm_empty_bin">Permanently delete all notes in the Recycle Bin?</string>
+    <string name="confirm_delete">Delete permanently?</string>
+    <string name="yes_delete">Delete</string>
+
+    <!-- Settings -->
+    <string name="appearance">Appearance</string>
+    <string name="theme">Theme</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_system">Follow system</string>
+    <string name="note_view">Note view</string>
+    <string name="note_view_grid">Grid</string>
+    <string name="note_view_list">List</string>
+    <string name="sort_by">Sort notes by</string>
+    <string name="sort_modified">Last modified</string>
+    <string name="sort_created">Date created</string>
+    <string name="sort_title">Title (A–Z)</string>
+    <string name="storage_title">Storage</string>
+    <string name="storage_desc">Notes are stored locally on this device</string>
+    <string name="save_location">Save location</string>
+    <string name="save_location_none">Not set — tap to choose a folder</string>
+    <string name="save_location_set">Save location updated</string>
+    <string name="about">About</string>
+    <string name="version">Version 1.0.0</string>
+</resources>

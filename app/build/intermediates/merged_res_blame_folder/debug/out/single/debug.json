@@ -1,0 +1,110 @@
+[
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/layout_item_note.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/layout/item_note.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/xml_data_extraction_rules.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/xml/data_extraction_rules.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/menu_trash_menu.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/menu/trash_menu.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/menu_editor_menu.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/menu/editor_menu.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/xml_backup_rules.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/xml/backup_rules.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/drawable_bg_check_circle_checked.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/drawable/bg_check_circle_checked.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/layout_activity_main.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/drawable_bg_swatch_default.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/drawable/bg_swatch_default.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/navigation_nav_graph.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/navigation/nav_graph.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/layout_fragment_folders.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/layout/fragment_folders.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/layout_item_folder.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/layout/item_folder.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/layout_fragment_home.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/layout/fragment_home.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/layout_item_checklist_edit.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/layout/item_checklist_edit.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/layout_item_trash_note.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/layout/item_trash_note.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/layout_fragment_trash.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/layout/fragment_trash.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/menu_home_menu.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/menu/home_menu.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/menu_bottom_nav_menu.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/menu/bottom_nav_menu.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/layout_bottom_sheet_colors.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/layout/bottom_sheet_colors.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/layout_fragment_settings.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/layout/fragment_settings.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/drawable_bg_note_card.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/drawable/bg_note_card.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/layout_fragment_editor.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/layout/fragment_editor.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/drawable_bg_check_circle.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/drawable/bg_check_circle.xml"
+    },
+    {
+        "merged": "com.notes.xiaomiclone.app-merged_res-53:/drawable_bg_folder_icon.xml.flat",
+        "source": "com.notes.xiaomiclone.app-main-55:/drawable/bg_folder_icon.xml"
+    }
+]

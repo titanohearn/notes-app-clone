@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/homeFragment"
+        android:icon="@drawable/ic_note"
+        android:title="@string/nav_notes" />
+    <item
+        android:id="@+id/foldersFragment"
+        android:icon="@drawable/ic_folder"
+        android:title="@string/nav_folders" />
+    <item
+        android:id="@+id/trashFragment"
+        android:icon="@drawable/ic_trash"
+        android:title="@string/nav_trash" />
+</menu>
