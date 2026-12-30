@@ -98,8 +98,7 @@ class TrashAdapter(
         fun bind(note: Note) {
             if (note.title.isNotBlank()) { b.tvTitle.visibility = View.VISIBLE; b.tvTitle.text = note.title }
             else b.tvTitle.visibility = View.GONE
-            if (note.content.isNotBlank()) { b.tvBody.visibility = View.VISIBLE; b.tvBody.text = note.content }
-            else b.tvBody.visibility = View.GONE
+            b.tvBody.visibility = View.GONE
             b.btnRestore.setOnClickListener { onRestore(note) }
             b.btnDeletePerm.setOnClickListener { onDelete(note) }
         }

@@ -19,7 +19,7 @@ A clone of Xiaomi HyperOS Notes, written in Kotlin for Android — with offline 
 
 ## Install the APK
 
-Download the latest APK from [GitHub Releases](https://github.com/titanohearn/notes-app-xiaomi/releases/latest), then open the file on your Android device to install it.
+Download the latest APK from [GitHub Releases](https://github.com/titanohearn/notes-app-clone/releases/latest), then open the file on your Android device to install it.
 
 > If Android asks, enable **Install from unknown sources** in Settings → Security.
 
