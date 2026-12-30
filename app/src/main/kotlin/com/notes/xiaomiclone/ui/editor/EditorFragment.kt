@@ -53,6 +53,7 @@ class EditorFragment : Fragment() {
         viewModel = (requireActivity() as MainActivity).viewModel
 
         noteId = arguments?.getString("noteId") ?: "NEW"
+        if (noteId == "NEW") currentFolderId = arguments?.getString("folderId")?.ifBlank { null }
         setupToolbar()
         setupChecklist()
         setupToolbarActions()

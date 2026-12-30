@@ -109,8 +109,6 @@ class HomeFragment : Fragment() {
     private fun setupToolbar(folderName: String? = null) {
         if (folderName != null) {
             binding.toolbar.title = folderName
-            binding.toolbar.setNavigationIcon(R.drawable.ic_arrow_left)
-            binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
         }
         binding.toolbar.setOnMenuItemClickListener { item ->
             when (item.itemId) {
@@ -175,7 +173,10 @@ class HomeFragment : Fragment() {
     }
 
     private fun openEditor(noteId: String?) {
-        findNavController().navigate(R.id.editorFragment, bundleOf("noteId" to (noteId ?: "NEW")))
+        findNavController().navigate(R.id.editorFragment, bundleOf(
+            "noteId" to (noteId ?: "NEW"),
+            "folderId" to (if (noteId == null) filterFolderId.orEmpty() else "")
+        ))
     }
 
     private fun showNoteMenu(note: Note, anchor: View) {

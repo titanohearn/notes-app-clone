@@ -41,6 +41,10 @@
             android:name="noteId"
             app:argType="string"
             android:defaultValue="NEW" />
+        <argument
+            android:name="folderId"
+            app:argType="string"
+            android:defaultValue="" />
     </fragment>
 
     <fragment
