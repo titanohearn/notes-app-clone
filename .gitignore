@@ -1,0 +1,20 @@
+# Build output
+build/
+app/build/
+.gradle/
+
+# Local config (machine-specific)
+local.properties
+*.iml
+
+# IDE
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+
+# Keystore (never commit secrets)
+*.jks
+*.keystore
